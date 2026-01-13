@@ -1,0 +1,1499 @@
+---
+title: "DAP EDA and Modelling"
+author: "Nahian Rashha"
+format:
+  pdf:
+    documentclass: article   
+    pdf-engine: xelatex
+    keep-tex: true
+---
+
+---
+date: today
+format:
+  pdf:
+    documentclass: article   
+    pdf-engine: xelatex
+    keep-tex: true
+editor: visual
+---
+
+```{r}
+#| label: load-packages
+#| include: false
+
+library(mosaic)
+library(tidyverse)
+library(maps)
+library(corrplot)
+library(rsample)
+library(rpart)        
+library(rpart.plot)
+library(glmnet)
+library(dplyr)
+library(car)
+library(pscl)
+library(pROC)
+library(caret)
+```
+
+```{r}
+#| include: false
+kchouse <- read.csv("https://awagaman.people.amherst.edu/stat495/kc_house_data.csv",
+                    header = T)
+```
+
+# Exploratory Data Analysis
+
+First, let's examine the data. We also inspect distribution of the price variable. Since we are predicting whether or not price is greater than half a million dollars, we will use data from price to create a new binary response variable.
+
+```{r}
+head(kchouse, 10)
+```
+
+```{r}
+glimpse(kchouse)    
+```
+
+```{r}
+dim(kchouse)            
+names(kchouse)   
+```
+
+So, there are 21,597 observations or residential property sales (a single home transaction) in King County, Washington, recorded between May 2014 and May 2015. There are 21 columns or variables in the dataset.
+
+```{r}
+favstats(~ price, data = kchouse)
+```
+
+## Price
+
+```{r}
+#| label: fig-price-dist
+#| fig-cap: "Figure 1. Distribution of Home Sale Prices"
+#| fig-width: 7
+#| fig-height: 4
+#| fig-align: "center"
+
+# inspect original distribution of outcome variable price
+# we will inspect sale prices in thousands of dollars
+kchouse |>
+  ggplot(aes(x = price / 1000)) +
+  geom_histogram(
+    bins = 60,
+    fill = "lightblue",
+    color = "white",
+    alpha = 0.8
+  ) +
+  labs(
+    title = "Distribution of Home Sale Prices",
+    x = "Price (in thousands of USD)",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+# converting price into a binary response
+# create binary response: 1 if price > 500k, else 0
+# keep a numeric version of the response for ease of EDA
+
+kcnew <- kchouse |>
+  dplyr::mutate(
+    # numeric version (for EDA, plotting, prop tables)
+    over_500k_num = case_when(
+      !is.na(price) & price > 500000  ~ 1,
+      !is.na(price) & price <= 500000 ~ 0,
+      TRUE ~ NA_real_
+    ),
+    # factor version (for modeling)
+    over_500k = factor(over_500k_num, levels = c(0, 1), labels = c("0", "1"))
+  )
+```
+
+```{r}
+table(kcnew$over_500k, useNA = "ifany")
+prop.table(table(kcnew$over_500k))
+kcnew |>
+  dplyr::select(price, over_500k) |>
+  head()
+```
+
+```{r}
+# inspect class balances in new binary response
+
+table(kcnew$over_500k)
+prop.table(table(kcnew$over_500k))
+```
+
+Class imbalance doesn't appear to be an issue.
+
+```{r}
+# barplot for distribution visual
+ggplot(kcnew, aes(x = factor(over_500k))) +
+  geom_bar(fill = "lightblue") +
+  labs(
+    title = "Homes Over vs. Under $500K",
+    x = "0 = Under $500K, 1 = Over $500K",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+# inspect missing values: sum across columns would be NA in that case
+colSums(is.na(kcnew))
+```
+
+No missing values found. Let's proceed.
+
+## date
+
+```{r}
+class(kcnew$date)
+```
+
+```{r}
+summary(kcnew$date)
+```
+
+Since the dataset reflects houses sold in King County from May 2014-May 2015, the date variable likely doesn't capture any long-term or year by year trends in relation to the desired outcome variable of whether or not a house was sold for than 500k USD. We will exclude it within our modelling process.
+
+## yr_built
+
+```{r}
+class(kcnew$yr_built)
+```
+
+```{r}
+summary(kcnew$yr_built)
+```
+
+```{r}
+ggplot(kcnew, aes(x = yr_built)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of Year Built",
+       x = "Year Built", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), y = yr_built, fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "yr_built by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", y = "Year Built") +
+  theme_minimal()
+```
+
+The variable `yr_built` is numeric and represents the construction year of the property. The distribution shows mild left skew, with most homes built between the 1950s and 2000s and a small tail of older houses extending back to 1900.
+
+Boxplots by `over_500k` reveal that the two classes overlap substantially: the box for higher-priced homes (`over_500k = 1`) is slightly wider and shifted upward, but it entirely covers the box for the lower-priced group (`over_500k = 0`). The medians differ only slightly (just below vs. just above 1975), suggesting that while newer homes tend to sell for more, year built alone is not a strong discriminator of price category. We will retain this variable for modelling but will proceed with caution due to the spread in the two classes being roughly the same across years the houses were built in.
+
+## yr_renovated
+
+```{r}
+class(kcnew$yr_renovated)
+```
+
+```{r}
+summary(kcnew$yr_renovated)
+```
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(renovated = factor(ifelse(yr_renovated > 0, 1, 0),
+                            levels = c(0, 1),
+                            labels = c("No", "Yes")))
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), fill = renovated)) +
+  geom_bar(position = "fill") +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "Proportion Renovated by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)",
+       y = "Proportion Renovated",
+       fill = "Renovated") +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 13, face = "bold"))
+```
+
+The variable yr_renovated is numeric, recording the year a home was last renovated. Its distribution is extremely sparse, with most observations equal to 0, indicating no renovation. The mean value of 84.47 simply reflects a few nonzero renovation years (up to 2015) pulling the average upward. The median and both quartiles are 0, confirming that the vast majority of homes in the dataset have never been renovated. Boxplots (if drawn) would show a long right tail with only a small number of nonzero values.
+
+Because of this strong zero inflation and the fact that renovation year as a numeric value has little continuous meaning (a home renovated in 1980 vs. 2005 is not comparable linearly), treating this variable as numeric is not appropriate. We will instead convert yr_renovated into a binary indicator of whether or not the house was renovated at all. The transformation reveals that an overwhelming majority of homes did not undergo renovation at all, but among those who did, a higher proportion was likely to have been sold for over 500k USD. So, we retain this transformed variable for modelling purposes.
+
+## zip
+
+```{r}
+class(kcnew$zipcode)
+```
+
+```{r}
+summary(kcnew$zipcode)
+length(unique(kcnew$zipcode))
+```
+
+The variable `zipcode` is a categorical identifier for each property’s geographic area, with **70 unique levels** across the dataset. While location is intuitively important for housing prices, including `zipcode` directly in the model would introduce **69 dummy variables**, leading to overparameterization and making coefficient interpretation infeasible.
+
+Furthermore, grouping or encoding zipcodes based on average sale price or similar metrics would **leak outcome information** (since the dependent variable is price-related), invalidating model inference. We will exclude this predictor from modelling at this stage, and instead attempt to encode geographical information using other variables.
+
+## latitude (lat) and longitude (long)
+
+```{r}
+class(kcnew$long)
+```
+
+```{r}
+class(kcnew$lat)
+```
+
+Thinking about whether or not we want to include these.
+
+```{r}
+# inspecting latitude/longitude ranges for King's County
+summary(kcnew[, c("lat", "long")])
+```
+
+```{r}
+# full Washington state map 
+wa_map <- map_data("state", region = "washington")
+
+king_county <- map_data("county") |>
+  filter(region == "washington", subregion == "king")
+
+# buffer region to ensure all price points appear 
+buffer <- 0.08
+xlim_vals <- range(kcnew$long, na.rm = TRUE) + c(-buffer, buffer)
+ylim_vals <- range(kcnew$lat,  na.rm = TRUE) + c(-buffer, buffer)
+
+ggplot() +
+  geom_polygon(data = wa_map,
+               aes(x = long, y = lat, group = group),
+               colour = "white", fill = "grey90") +
+  geom_polygon(data = king_county,
+               aes(x = long, y = lat, group = group),
+               colour = "white", fill = "grey70") +
+  geom_point(data = kcnew,
+             aes(x = long, y = lat, color = factor(over_500k)),
+             shape = 16, size = 1, alpha = 0.7, stroke = 0) +
+  coord_quickmap(xlim = xlim_vals, ylim = ylim_vals) +
+  labs(title = "King County Home Sales (Extended Margins)",
+       x = "Longitude",
+       y = "Latitude",
+       color = "Over $500K?") +
+  theme_minimal()
+```
+
+Latitude and longitude values fall entirely within King County’s expected geographic bounds (47.1–47.8 °N, –122.6 – –121.0 °W), indicating no spatial outliers. It is observable from the map that these coordinates capture meaningful location variation.
+
+### latitude
+
+```{r}
+summary(kcnew$lat)
+```
+
+```{r}
+ggplot(kcnew, aes(x = lat)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of Latitude", x = "Latitude", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), y = lat, fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "Latitude by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", y = "Latitude") +
+  theme_minimal()
+```
+
+### longitude
+
+```{r}
+summary(kcnew$long)
+```
+
+```{r}
+ggplot(kcnew, aes(x = long)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of Longitude", x = "Longitude", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), y = long, fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "Longitude by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", y = "Longitude") +
+  theme_minimal()
+```
+
+We will retain both `lat` and `long` as numeric predictors, as latitude shows a visible relationship with price class and longitude may still contribute marginally. However, since spatial effects are likely to be nonlinear, these variables may be most informative when fitting trees rather than GLM's. For the baseline model, we will not transform or remove them but may consider adding an interaction term (`long × lat`) if model diagnostics suggest residual spatial patterns.
+
+```{r}
+ggplot(kcnew, aes(x = lat, y = as.numeric(over_500k), color = cut(long, 5))) +
+  geom_smooth(method = "loess", se = FALSE) +
+  labs(title = "Proportion Over $500k vs Latitude, Grouped by Longitude Bands",
+       x = "Latitude", y = "Proportion Over $500k", color = "Longitude Bands") +
+  theme_minimal()
+```
+
+The above interaction plot reveals that there exists some influence of latitude on home price across various longitudes Hence, the effect of one coordinate depends on the other, suggesting a meaningful **interaction between `lat` and `long`**. The map also suggests that since many of the over 500k USD priced homes are concentrated in specific geographical areas, latitudes and longitudes may have some kind of interaction between them. Moving forward, we will include an interaction term between the two for the modelling phase.
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(long_lat_interaction = long * lat)
+```
+
+## Waterfront
+
+```{r}
+class(kcnew$waterfront)
+```
+
+Maybe waterfront houses sell for higher than 500k more often. Let's check.
+
+```{r}
+# cross-tabulate and convert to tibble
+kc_tab_water <- table(
+  waterfront = as.factor(kcnew$waterfront),
+  over_500k  = as.factor(kcnew$over_500k)
+)
+
+kc_tab_water
+```
+
+```{r}
+# proportions within each waterfront level
+prop_over_500k_by_water <- prop.table(kc_tab_water, margin = 1)[, "1"]
+
+# convert to tibble for reporting
+waterfront_summary <- tibble::tibble(
+  waterfront = rownames(kc_tab_water),
+  total = rowSums(kc_tab_water),
+  over_500k = kc_tab_water[, "1"],
+  prop_over_500k = round(prop_over_500k_by_water, 3)
+)
+
+waterfront_summary
+```
+
+```{r}
+kcnew$waterfront <- factor(kcnew$waterfront,
+                           levels = c(0, 1),
+                           labels = c("No", "Yes"))
+```
+
+That looks to be the case. So, the 'waterfront' variable shows a strong relationship with price: 91.4% of waterfront homes sold for over \$500K, compared to just 41.5% of non-waterfront homes. The variable is cleanly coded (0/1) with no missing values. Given its clear predictive value and data quality, we will retain it after transforming its original integer form into a binary predictor of the outcome variable in our initial modelling phase.
+
+## View
+
+```{r}
+class(kcnew$view)
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(view))) +
+  geom_bar(fill = "lightblue") +
+  labs(title = "Distribution of 'view' Ratings",
+       x = "View Rating (0 = None, 4 = Excellent)",
+       y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+# cross-tabulate and convert to tibble
+kc_tab_view <- table(
+  view = as.factor(kcnew$view),
+  over_500k = as.factor(kcnew$over_500k)
+)
+
+kc_tab_view
+```
+
+```{r}
+# proportions within each view level
+prop_over_500k_by_view <- prop.table(kc_tab_view, margin = 1)[, "1"]
+
+# convert to tibble for reporting
+view_summary <- tibble::tibble(
+  view = rownames(kc_tab_view),
+  total = rowSums(kc_tab_view),
+  over_500k = kc_tab_view[, "1"],
+  prop_over_500k = round(prop_over_500k_by_view, 3)
+)
+
+view_summary
+```
+
+```{r}
+kcnew$view <- ordered(kcnew$view,
+                      levels = c(0, 1, 2, 3, 4),
+                      labels = c("0", "1", "2", "3", "4"))
+```
+
+```{r}
+class(kcnew$view)
+```
+
+The 'view' variable takes on five ordered levels (0–4), representing increasing view quality. The share of homes sold for over \$500K rises sharply with higher view ratings: from 38.0% among homes with no view ('view' = 0) to 93.7% among those with excellent views ('view' = 4). This strong monotonic increase indicates that 'view' is a highly informative predictor of price. We will retain it in the initial modelling phase as an ordinal categorical variable, transforming it from its original integer classification.
+
+## Bedrooms
+
+```{r}
+class(kcnew$bedrooms)
+```
+
+```{r}
+# distribution
+ggplot(kcnew, aes(x = bedrooms)) +
+  geom_histogram(binwidth = 1, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of Bedrooms",
+       x = "Number of Bedrooms", y = "Count") +
+  theme_minimal()
+```
+
+Distribution of the numeric 'bedrooms' predictor appears to be very heavily left-skewed. Let's inspect the exactly how many houses sold had more than 10 bedrooms.
+
+```{r}
+kcnew |>
+  dplyr::filter(bedrooms > 10) |>
+  dplyr::select(bedrooms, over_500k, price)
+```
+
+There are just two houses sold with over 10 bedrooms. A house with 11 bedrooms sold for just over 500k USD while the house with the highest number of bedrooms (33) sold for 'just' 640k USD. A selling price of 640k USD for a house with such a high number of bedrooms appears to be relatively low, indicating possible data-entry issues, especially considering that 33% of houses with 3 bedrooms did sell for over 500k USD. Let's inspect the number of bedrooms for the houses sold at the highest 100 prices.
+
+```{r}
+top100 <- kcnew |>
+  dplyr::arrange(dplyr::desc(price)) |>
+  dplyr::slice_head(n = 100) |>
+  dplyr::select(price, bedrooms)
+
+top100
+
+# bedrooms distribution among those top 100
+top100_bedrooms <- top100 |>
+  dplyr::count(bedrooms, name = "n")
+
+top100_bedrooms
+```
+
+The houses sold at the 100 highest prices had bedrooms ranging from 2-8. At this stage, it is likely that the house with 33 bedrooms may have been a data-entry error. To remain safe, we will exclude this observation from the modelling phase.
+
+```{r}
+kcnew <- kcnew |>
+  filter(bedrooms != 33)
+```
+
+```{r}
+kcnew |>
+  summarize(
+    min_bedrooms = min(bedrooms, na.rm = TRUE),
+    median_bedrooms = median(bedrooms, na.rm = TRUE),
+    mean_bedrooms = mean(bedrooms, na.rm = TRUE),
+    max_bedrooms = max(bedrooms, na.rm = TRUE)
+  )
+```
+
+```{r}
+# cross-tabulate and convert to tibble
+kc_tab_bed <- table(
+  bedrooms = as.factor(kcnew$bedrooms),
+  over_500k = as.factor(kcnew$over_500k)
+)
+
+# row-wise proportions (within each bedroom level)
+prop_over_500k_by_bed <- prop.table(kc_tab_bed, margin = 1)[, "1"]
+
+# tidy tibble for reporting
+bedrooms_summary <- tibble::tibble(
+  bedrooms = rownames(kc_tab_bed),
+  total = rowSums(kc_tab_bed),
+  over_500k = kc_tab_bed[, "1"],
+  prop_over_500k = round(prop_over_500k_by_bed, 3)
+)
+
+bedrooms_summary
+```
+
+The number of bedrooms is left skewed, with the median number of bedrooms being 3. However, we will not pursue a log-transformation here since this is an ordinal numeric variable and the transformation will make interpretations difficult when modelling. The bedrooms variable shows a clear positive association with sale price. The proportion of homes selling for over 500k USD rises steadily from 11.2% among one-bedroom homes to 65.6% for five-bedroom homes. For homes with 6 or more bedrooms, upto 11 bedrooms, we see that the percentage of homes sold for over 500k USD ranges from 66.9 to 100%. Although, the relationship between the binary outcome and bedrooms within the range of 6-11 is not exactly simply linear. Overall, this pattern indicates that larger homes are moderately more likely to fall in the higher-price category. We will therefore treat 'bedrooms' variable as a predictor in the initial modeling phase. But, we will convert into an ordered categorical variable for better interpretability.
+
+```{r}
+kcnew <- kcnew |> 
+  dplyr::mutate(bedrooms_binned = case_when(
+    bedrooms <= 2 ~ "≤2",
+    bedrooms >= 3 & bedrooms <= 4 ~ "3–4",
+    bedrooms >= 5 & bedrooms <= 6 ~ "5–6",
+    bedrooms >= 7 ~ "≥7"
+  )) |> 
+  dplyr::mutate(bedrooms_binned = ordered(
+    bedrooms_binned,
+    levels = c("≤2", "3–4", "5–6", "≥7")
+  ))
+```
+
+```{r}
+table(kcnew$bedrooms_binned, useNA = "ifany")
+
+ggplot(kcnew, aes(x = bedrooms_binned, fill = over_500k)) +
+  geom_bar(position = "fill") +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "Proportion Over $500k by Binned Bedrooms",
+       x = "Bedrooms (Binned)",
+       y = "Proportion Over $500k",
+       fill = "Over $500k") +
+  theme_minimal()
+```
+
+The variable *bedrooms* was transformed into an ordinal factor with four ordered levels (≤2, 3–4, 5–6, ≥7 bedrooms) to avoid implausible continuous interpretations and to mitigate sparsity among higher counts. The binned categories align with natural distinctions between small, medium, large, and luxury homes. This transformation retains ordinal meaning while enhancing model interpretability and stability.
+
+## Bathrooms
+
+```{r}
+class(kcnew$bathrooms)
+```
+
+```{r}
+summary(kcnew$bathrooms)
+```
+
+```{r}
+sort(unique(kcnew$bathrooms))
+```
+
+```{r}
+bathroom_counts <- kcnew |>
+  count(bathrooms, name = "count") |>
+  dplyr::mutate(prop = round(count / sum(count), 3))
+
+bathroom_counts
+```
+
+```{r}
+# visualize distribution
+ggplot(kcnew, aes(x = bathrooms)) +
+  geom_histogram(binwidth = 0.25, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of Bathrooms",
+       x = "Number of Bathrooms",
+       y = "Count") +
+  theme_minimal()
+
+# cross-tabulate bathrooms vs over_500k
+kc_tab_bath <- table(
+  bathrooms = as.factor(kcnew$bathrooms),
+  over_500k = as.factor(kcnew$over_500k)
+)
+```
+
+```{r}
+kcnew |>
+  summarize(
+    min_bathrooms = min(bathrooms, na.rm = TRUE),
+    median_bathrooms = median(bathrooms, na.rm = TRUE),
+    mean_bathrooms = mean(bathrooms, na.rm = TRUE),
+    max_bathrooms = max(bathrooms, na.rm = TRUE)
+    )
+```
+
+```{r}
+# proportion of homes over 500K within each bathroom level
+prop_over_500k_by_bath <- prop.table(kc_tab_bath, margin = 1)[, "1"]
+
+# tidy tibble summary
+bathrooms_summary <- tibble::tibble(
+  bathrooms = rownames(kc_tab_bath),
+  total = rowSums(kc_tab_bath),
+  over_500k = kc_tab_bath[, "1"],
+  prop_over_500k = round(prop_over_500k_by_bath, 3)
+)
+
+bathrooms_summary
+```
+
+Similar to bedrooms, the number of bathrooms is left skewed, with the median number of bedrooms being 2.25. However, we will not pursue a log-transformation here since this is an ordinal numeric variable and the transformation will make interpretations difficult when modelling. The proportion of homes selling for over \$500k USD appears to increase, in a somewhat non-linear fashion, with the number of bathrooms, rising from roughly 15% among one-bath homes to over 90% for homes with four or more bathrooms. This pattern indicates that 'bathrooms' could be a meaningful predictor of the binary outcome. We will retain it for further modelling but we will transform it into an ordinal factor, with the number of bathrooms binned at integer levels.
+
+```{r}
+kcnew <- kcnew |> 
+  dplyr::mutate(bathrooms_binned = case_when(
+    bathrooms <= 1.5 ~ "≤1.5",
+    bathrooms > 1.5 & bathrooms <= 2.5 ~ "2–2.5",
+    bathrooms > 2.5 & bathrooms <= 3.5 ~ "3–3.5",
+    bathrooms > 3.5 ~ "≥4"
+  )) |> 
+  dplyr::mutate(bathrooms_binned = ordered(
+    bathrooms_binned,
+    levels = c("≤1.5", "2–2.5", "3–3.5", "≥4")
+  ))
+```
+
+```{r}
+table(kcnew$bathrooms_binned, useNA = "ifany")
+
+ggplot(kcnew, aes(x = bathrooms_binned, fill = over_500k)) +
+  geom_bar(position = "fill") +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "Proportion Over $500k by Binned Bathrooms",
+       x = "Bathrooms (Binned)",
+       y = "Proportion Over $500k",
+       fill = "Over $500k") +
+  theme_minimal()
+```
+
+The transformation shows that houses with a higher number of bathrooms were more likely to be sold over 500k USD. We will proceed with this transformation.
+
+## Floors
+
+```{r}
+class(kcnew$floors)
+```
+
+```{r}
+unique(kcnew$floors)
+summary(kcnew$floors)
+```
+
+```{r}
+kcnew |>
+  ggplot(aes(x = floors)) +
+  geom_bar(fill = "lightblue") +
+  labs(title = "Distribution of Floors",
+       x = "Number of Floors", y = "Count")
+```
+
+```{r}
+# contingency table
+kc_tab_floors <- table(kcnew$floors, kcnew$over_500k)
+
+# proportions within each floors level
+prop_over_500k_by_floors <- prop.table(kc_tab_floors, margin = 1)[, "1"]
+
+# convert to tibble for reporting
+floors_summary <- tibble::tibble(
+  floors = rownames(kc_tab_floors),
+  total = rowSums(kc_tab_floors),
+  over_500k = kc_tab_floors[, "1"],
+  prop_over_500k = round(prop_over_500k_by_floors, 3)
+)
+
+floors_summary
+```
+
+```{r}
+kcnew$floors <- factor(kcnew$floors,
+                       levels = sort(unique(kcnew$floors)))
+
+class(kcnew$floors)
+```
+
+The median number of floors in houses sold in King County is 3.5. The number of floors shows a nonlinear association with house prices. About 28.7% of houses with **1 floor** are priced above \$500k, while those with **2–2.5 floors** exceed **55–80%**. The trend is not strictly monotonic at higher levels: at 3 floors, it dips to 47% and rises again at 3.5 floors to 71.4%. We will convert into a categorical variable from its original integer classification.
+
+## Condition
+
+```{r}
+class(kcnew$condition)
+```
+
+```{r}
+unique(kcnew$condition)
+summary(kcnew$condition)
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(condition))) +
+  geom_bar(fill = "lightblue") +
+  labs(title = "Distribution of 'condition' Ratings",
+       x = "'condition' Ratings",
+       y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+# contingency table
+kc_tab_condition <- table(kcnew$condition, kcnew$over_500k)
+
+# proportions within each condition level
+prop_over_500k_by_condition <- prop.table(kc_tab_condition, margin = 1)[, "1"]
+
+# convert to tibble for reporting
+condition_summary <- tibble::tibble(
+  condition = rownames(kc_tab_condition),
+  total = rowSums(kc_tab_condition),
+  over_500k = kc_tab_condition[, "1"],
+  prop_over_500k = round(prop_over_500k_by_condition, 3)
+)
+
+condition_summary
+```
+
+```{r}
+kcnew$condition <- ordered(
+  kcnew$condition,
+  levels = c(1, 2, 3, 4, 5),
+  labels = c("1", "2", "3", "4", "5")
+)
+```
+
+The 'condition' vairable ranges from Poor (1) to Excellent (5), with the median rating being 3. Only a handful of homes fall into the lowest two categories. Houses appear to be priced over 500k USD more frequently or with higher proportions with higher condition ratings. but the pattern is not strictly linear: homes rated Average or Good show similar proportions of prices above \$500 k, while This suggests that overall upkeep matters when predicting the binary outcome. 'condition' is an ordinal categorical variable and we will treat it as an ordered factor in modeling. This preserves the ranking of condition levels while avoiding the unrealistic assumption that a one-unit numeric increase represents a constant effect on price.
+
+## Grade
+
+```{r}
+class(kcnew$grade)
+```
+
+```{r}
+unique(kcnew$grade)
+summary(kcnew$grade)
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(grade))) +
+  geom_bar(fill = "lightblue") +
+  labs(title = "Distribution of 'grade' Ratings",
+       x = "'grade' Ratings",
+       y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+# contingency table
+kc_tab_grade <- table(kcnew$grade, kcnew$over_500k)
+
+# proportions within each condition level
+prop_over_500k_by_grade <- prop.table(kc_tab_grade, margin = 1)[, "1"]
+
+# convert to tibble for reporting
+grade_summary <- tibble::tibble(
+  grade = rownames(kc_tab_grade),
+  total = rowSums(kc_tab_grade),
+  over_500k = kc_tab_grade[, "1"],
+  prop_over_500k = round(prop_over_500k_by_grade, 3)
+)
+
+grade_summary
+```
+
+```{r}
+kcnew$grade <- ordered(kcnew$grade,
+                       levels = sort(unique(kcnew$grade)))
+```
+
+For the King County sold houses, grades assigned to them by the county range from 3 (low quality) to 13 (high-end or luxury). The median grade is a 7, and the proportion of houses priced above \$500 k rises sharply across as we observe houses with grades higher than 7. The trend also appears to be somewhat linear. Beyond grade 10, nearly all homes (90% or above from respective grade classes) exceed the \$500 k threshold, revealing a strong relationship between grade and the binary outcome. This suggests that King County's grading system affects selling prices of homes in the market, but beyond a grade of 10, the effect is diminishing. We will retain this as an ordinal categorical variable for our modelling process, transforming it from its original integer classification.
+
+## sqft_living
+
+```{r}
+class(kcnew$sqft_living)
+```
+
+```{r}
+summary(kcnew$sqft_living)
+```
+
+```{r}
+ggplot(kcnew, aes(x = sqft_living)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of sqft_living",
+       x = "Living area (sqft)", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+# Boxplot comparison
+ggplot(kcnew, aes(x = factor(over_500k), y = sqft_living, fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "sqft_living by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", y = "Living area (sqft)") +
+  theme_minimal()
+  
+# Mean comparison table
+aggregate(sqft_living ~ over_500k, data = kcnew, mean, na.rm = TRUE)
+```
+
+The variable `sqft_living` represents the total interior living space in square feet. It is numeric and displays a right-skewed distribution, with median square footage being 1910 and a small number of very large homes extending the tail.
+
+Boxplots comparing `sqft_living` across the binary outcome `over_500k` reveal substantial variability between classes. The box corresponding to homes priced over \$500K (`over_500k = 1`) is wider, with a higher median and longer upper whiskers, indicating that more expensive homes tend to have greater living area and more dispersion in size. Several high-end outliers appear in this group, but these represent genuinely large, luxury homes rather than data errors. Hence, we will retain them for modeling. Because of the observed right skew, we will apply a log transformation to reduce the influence of extreme values and stabilize variance before modeling.
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(log_sqft_living = log(sqft_living))
+```
+
+```{r}
+ggplot(kcnew, aes(x = log_sqft_living)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of log(sqft_living)",
+       x = "log(sqft_living", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = log_sqft_living, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "log_sqft_living by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)",
+       y = "Living area (sqft)") +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 13, face = "bold"),
+        legend.position = "none")
+```
+
+After applying a log transformation to `sqft_living`, the distribution becomes more symmetric and the spread between the two price categories (`over_500k`) becomes more comparable. The boxplots for both classes now have similar widths, indicating reduced variance and a more balanced scale across price groups.
+
+However, the median for `over_500k = 1` remains higher, confirming that homes priced above \$500K still tend to have larger living areas on average — a relationship that persists even after transformation. The presence of a few high-end outliers is still visible in the whiskers, but they are now less extreme due to the compression effect of the log scale. These points likely represent genuinely large luxury homes and are therefore kept for modeling, not removed.
+
+## sqft_lot
+
+```{r}
+class(kcnew$sqft_lot)
+```
+
+```{r}
+summary(kcnew$sqft_lot)
+```
+
+```{r}
+ggplot(kcnew, aes(x = sqft_lot)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of sqft_lot",
+       x = "Lot size (sqft)", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), y = sqft_lot, fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "sqft_lot by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", y = "Lot size (sqft)") +
+  theme_minimal()
+  
+aggregate(sqft_lot ~ over_500k, data = kcnew, mean, na.rm = TRUE)
+```
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(log_sqft_lot = log(sqft_lot))
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = log_sqft_lot, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "log(sqft_lot) by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", y = "log(sqft_lot)") +
+  theme_minimal()
+```
+
+The variable `sqft_lot` is numeric and displays an extremely right-skewed distribution, with most lots clustered below 10,000 sqft but a small number extending into the hundreds of thousands. The median square footage of the lot is just 7619. This produces a long upper tail and a very compressed histogram near zero. The initial boxplots show almost no difference between homes priced above and below \$500 K except that the `over_500k = 1` group has longer upper whiskers, indicating the presence of a few large properties with high land area among the expensive homes.
+
+After applying a log transformation, we see that the scale compresses and both classes become more comparable. The box for `over_500k = 1` is now slightly wider but the medians remain very similar, suggesting that lot size alone has weak discriminating power for price category. Both transformed groups still exhibit long tails, meaning even the log transform cannot fully normalize the distribution. We will keep this variable in our initial modelling phase.
+
+## sqft_living15
+
+```{r}
+class(kcnew$sqft_living15)
+```
+
+```{r}
+summary(kcnew$sqft_living15)
+```
+
+```{r}
+ggplot(kcnew, aes(x = sqft_living15)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of sqft_living15",
+       x = "Living area in 2015 (sqft)", y = "Count") +
+  theme_minimal()
+
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = sqft_living15, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "sqft_living15 by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "Living area in 2015 (sqft)") +
+  theme_minimal()
+
+aggregate(sqft_living15 ~ over_500k, data = kcnew, mean, na.rm = TRUE)
+```
+
+> The distribution of `sqft_living15` shows moderate right skew but much less than `sqft_living` or `sqft_lot`. Both price groups differ in medians and variability, with the higher-priced homes having larger living areas and longer upper whiskers. Given the manageable skew and clear interpretability in square feet, no log transformation is applied at this stage; all values are retained as valid observation since the longer upper whiskers simply represent bigger homes that are more luxurious.
+
+## sqft_lot15
+
+```{r}
+class(kcnew$sqft_lot15)
+```
+
+```{r}
+summary(kcnew$sqft_lot15)
+```
+
+```{r}
+ggplot(kcnew, aes(x = sqft_lot15)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of sqft_lot15",
+       x = "Lot size in 2015 (sqft)", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = sqft_lot15, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "sqft_lot15 by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "Lot size in 2015 (sqft)") +
+  theme_minimal()
+
+aggregate(sqft_lot15 ~ over_500k, data = kcnew, mean, na.rm = TRUE)
+```
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(log_sqft_lot15 = log(sqft_lot15))
+
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = log_sqft_lot15, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "log(sqft_lot15) by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "log(sqft_lot15)") +
+  theme_minimal()
+```
+
+The variable `sqft_lot15` (lot size in 2015) is numeric and exhibits an extremely right-skewed distribution, nearly identical to that of `sqft_lot`. Most homes occupy lots below 10,000 sqft, but a few extend well above 100,000 sqft with a maximum around 871,200 sqft, indicating several very large lots that heavily stretch the tail.
+
+Boxplots show minimal difference between the two price categories, except for slightly longer upper whiskers among homes priced over \$500K, suggesting that some high-value properties sit on larger lots. Because the skewness remains high even after transformation, `sqft_lot15` provides limited separation between price classes. Applying log_transformation creates more variability among the two classes in terms of spread, but the medians appear to be the same. We will proceed with this log-transformed version of sqft_lot15 with caution and will not remove outliers so as to preserve the full information provided my homes with larger lots within the data.
+
+## sqft_above
+
+```{r}
+class(kcnew$sqft_above)
+```
+
+```{r}
+summary(kcnew$sqft_above)
+```
+
+```{r}
+ggplot(kcnew, aes(x = sqft_above)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of sqft_above",
+       x = "Above-ground living area (sqft)", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = sqft_above, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "sqft_above by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "Above-ground living area (sqft)") +
+  theme_minimal()
+
+aggregate(sqft_above ~ over_500k, data = kcnew, mean, na.rm = TRUE)
+```
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(log_sqft_above = log(sqft_above))
+
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = log_sqft_above, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "log(sqft_above) by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "log(sqft_above)") +
+  theme_minimal()
+```
+
+The variable `sqft_above` is numeric and measures the above-ground living area of a home. Its distribution is heavily right-skewed, with most homes between roughly 1,000–2,000 sqft and a small number of very large houses extending beyond 9,000 sqft. The median square footage of floors above basement among houses sold in King County is 1560.
+
+Boxplots by the binary outcome `over_500k` show a clear difference in both width and median between classes: higher-priced homes (`over_500k = 1`) tend to have larger above-ground areas and greater variability. The long upper whiskers indicate a handful of large luxury properties that act as outliers but are valid observations.
+
+After applying a log transformation, the skewness decreases: the boxes remain distinct in width and median, while the whiskers shorten, showing that the transformation effectively compresses the extreme values without removing meaningful class separation.
+
+## sqft_basement
+
+```{r}
+class(kcnew$sqft_basement)
+```
+
+```{r}
+summary(kcnew$sqft_basement)
+```
+
+```{r}
+ggplot(kcnew, aes(x = sqft_basement)) +
+  geom_histogram(bins = 40, fill = "lightblue", color = "white") +
+  labs(title = "Distribution of sqft_basement",
+       x = "Basement area (sqft)", y = "Count") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = sqft_basement, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "sqft_basement by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "Basement area (sqft)") +
+  theme_minimal()
+
+aggregate(sqft_basement ~ over_500k, data = kcnew, mean, na.rm = TRUE)
+```
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(log1p_sqft_basement = log1p(sqft_basement))
+
+ggplot(kcnew, aes(x = factor(over_500k), 
+                  y = log1p_sqft_basement, 
+                  fill = factor(over_500k))) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = c("skyblue", "tomato")) +
+  labs(title = "log(1 + sqft_basement) by Over $500k",
+       x = "Over $500k (0 = No, 1 = Yes)", 
+       y = "log(1 + sqft_basement)") +
+  theme_minimal()
+```
+
+```{r}
+kcnew <- kcnew |>
+  dplyr::mutate(has_basement = factor(ifelse(sqft_basement > 0, 1, 0),
+                               levels = c(0, 1),
+                               labels = c("No", "Yes")))
+```
+
+```{r}
+class(kcnew$has_basement)
+```
+
+The variable `sqft_basement` is heavily zero-inflated, with over half of the homes lacking basements. Although a few large basements exist, the variable shows little difference in median between price classes, even after transformation. We therefore retain it only as a binary indicator (`has_basement`) capturing the presence of a basement, which may better reflect its relationship with the desired outcome.
+
+## Variable Relationships
+
+Next, we inspect relationships among numeric variables to ensure that our models don't contain multiple predictors that might be redundant in the context of being statistically informative when predicting whether or not a house sold for over half a million dollars. When two variables measure nearly the same thing, including both can confuse the model and make it harder to tell which factor truly matters: an issue called collinearity. We measure it by the correlation coefficient, and for any pair of variables, we want the coefficient to be at least below 0.5 for them to be mutually informative in modelling the response.
+
+```{r}
+kcnew |> 
+  dplyr::select(where(is.numeric)) |> 
+  names()
+```
+
+```{r}
+num_vars_for_corr <- c(
+  "yr_built",
+  "lat",
+  "long",
+  "log_sqft_living",
+  "sqft_living15",
+  "log_sqft_lot",
+  "log_sqft_lot15",
+  "log_sqft_above",
+  "long_lat_interaction"
+)
+```
+
+```{r}
+setdiff(num_vars_for_corr, names(kcnew))
+```
+
+```{r}
+# subset the numeric variables for correlation
+kc_corr <- kcnew |> 
+  dplyr::select(all_of(num_vars_for_corr))
+
+# compute correlation matrix
+cor_mat <- cor(kc_corr, use = "complete.obs")
+
+# visualize
+corrplot(cor_mat, method = "color", type = "lower",
+                   tl.cex = 0.8, number.cex = 0.6, order = "hclust")
+```
+
+The above is a correlation matrix showing pairwise correlation coefficient values for the predictors we have included thus far in the dataset. The correlation check shows that several features were highly related. For example, `log_sqft_living` and `log_sqft_above` both measure home size and move almost in lockstep, so we kept only `log_sqft_above` as the clearer measure of living space. Likewise, `log_sqft_lot` and `log_sqft_lot15` both represent lot area at different times, so we retained `log_sqft_lot`. The coordinates `lat` and `long` were moderately related but still capture different spatial patterns, so both were kept along with their interaction term to reflect geographic variation.
+
+## Variable Selection
+
+```{r}
+selected_vars <- c(
+  "yr_built",
+  "renovated",
+  "lat",
+  "long",
+  "long_lat_interaction",
+  "waterfront",
+  "view",
+  "bedrooms_binned",
+  "bathrooms_binned",
+  "floors",
+  "condition",
+  "grade",
+  "log_sqft_above",
+  "has_basement",
+  "log_sqft_lot"
+)
+```
+
+## Train-Test Split
+
+```{r}
+set.seed(495)
+
+# create 70/30 train-test split
+split <- initial_split(kcnew, prop = 0.7)
+
+# extract training and testing sets
+train <- training(split)
+test  <- testing(split)
+```
+
+# Modelling: GLM
+
+```{r}
+prep_for_mod <- function(df) {
+  df |>
+    dplyr::mutate(
+      bedrooms_binned  = factor(bedrooms_binned,  ordered = FALSE),
+      bathrooms_binned = factor(bathrooms_binned, ordered = FALSE),
+      floors     = factor(floors,     ordered = FALSE),
+      condition  = factor(condition,  ordered = FALSE),
+      view       = factor(view,       ordered = FALSE),
+      grade_collapsed = case_when(
+        grade %in% 3:6  ~ "Low",
+        grade %in% 7:8  ~ "Mid",
+        grade %in% 9:10 ~ "High",
+        grade >= 11     ~ "Luxury",
+        TRUE ~ NA_character_
+      ),
+      grade_collapsed = factor(grade_collapsed, levels = c("Low","Mid","High","Luxury"))
+    )
+}
+```
+
+```{r}
+final_vars <- c(
+  "yr_built","renovated","lat","long","long_lat_interaction",
+  "waterfront","view","bedrooms_binned","bathrooms_binned",
+  "floors","condition","grade_collapsed",
+  "log_sqft_above","has_basement","log_sqft_lot"
+)
+```
+
+```{r}
+train_mut <- prep_for_mod(train)
+test_mut  <- prep_for_mod(test)
+```
+
+```{r}
+train_dat <- train_mut |> 
+  dplyr::select(over_500k, all_of(final_vars))
+test_dat  <- test_mut  |> 
+  dplyr::select(over_500k, all_of(final_vars))
+```
+
+```{r}
+glm_sink <- glm(over_500k ~ ., data = train_dat, family = binomial())
+msummary(glm_sink)
+```
+
+### Multicollinearity Checks
+
+```{r}
+car::vif(glm_sink)
+```
+
+```{r}
+#| results: "hide"
+glm_vif_refined <- update(glm_sink, . ~ . - long_lat_interaction)
+car::vif(glm_vif_refined)
+```
+
+### Step-AIC
+
+```{r}
+set.seed(495)
+glm_step <- MASS::stepAIC(glm_vif_refined, direction = "both", trace = FALSE)
+summary(glm_step)
+```
+
+```{r}
+lmtest::lrtest(glm_step, glm_vif_refined)
+```
+
+```{r}
+pscl::pR2(glm_step)
+```
+
+```{r}
+## Get the response levels used in training
+lvl <- levels(train_dat$over_500k)         # e.g., c("0","1") or c("No","Yes")
+
+## TRAIN metrics
+prob_glm_train <- predict(glm_step, newdata = train_dat, type = "response")
+# map 0/1 cutoff to the SAME levels order: lvl[1] = negative, lvl[2] = positive
+pred_glm_train <- factor(ifelse(prob_glm_train > 0.5, lvl[2], lvl[1]), levels = lvl)
+
+acc_train_glm <- mean(pred_glm_train == train_dat$over_500k)
+y_train01     <- as.integer(train_dat$over_500k == lvl[2])
+mse_train_glm <- mean((prob_glm_train - y_train01)^2)
+
+cat("\n=== GLM (Stepwise) Training ===\n")
+cat("MSE =", round(mse_train_glm, 6), " | Accuracy =", round(acc_train_glm, 4), "\n")
+```
+
+```{r}
+
+## TEST metrics (force same response levels as training)
+test_dat$over_500k <- factor(test_dat$over_500k, levels = lvl)
+
+prob_glm_test <- predict(glm_step, newdata = test_dat, type = "response")
+pred_glm_test <- factor(ifelse(prob_glm_test > 0.5, lvl[2], lvl[1]), levels = lvl)
+
+acc_test_glm <- mean(pred_glm_test == test_dat$over_500k)
+y_test01     <- as.integer(test_dat$over_500k == lvl[2])
+mse_test_glm <- mean((prob_glm_test - y_test01)^2)
+
+cat("Testing : MSE =", round(mse_test_glm, 6), " | Accuracy =", round(acc_test_glm, 4), "\n")
+```
+
+### 
+
+# Modelling: Trees
+
+```{r}
+myControl <- caret::trainControl(
+  method          = "cv",     # was "repeatedcv"
+  number          = 10,       # 10-fold CV
+  classProbs      = TRUE,
+  summaryFunction = twoClassSummary,
+  savePredictions = "final"
+)
+```
+
+```{r}
+ctrl1 <- rpart.control(
+  minsplit  = 20,
+  minbucket = 7,
+  cp        = 0.01,
+  xval      = 10
+)
+```
+
+```{r}
+tree1 <- rpart(
+  over_500k ~ .,
+  data   = train_dat,
+  method = "class",
+  control = ctrl1
+)
+```
+
+```{r}
+printcp(tree1)
+rpart.plot(tree1, digits = 4)
+```
+
+```{r}
+used_vars <- setdiff(unique(tree1$frame$var), "<leaf>")
+used_vars; length(used_vars)
+```
+
+```{r}
+set.seed(495)
+grid <- expand.grid(
+  cp = c(0.1, 0.01, 0.005, 0.001),
+  minsplit = c(10, 20, 40),
+  minbucket = c(5, 10, 20)
+)
+
+results <- grid |> 
+  mutate(
+    model = pmap(
+      list(cp, minsplit, minbucket),
+      ~ rpart(
+        over_500k ~ .,
+        data = train_dat,
+        method = "class",
+        control = rpart.control(cp = ..1, minsplit = ..2, minbucket = ..3, xval = 10)
+      )
+    ),
+    xerror = map_dbl(model, ~ .x$cptable[which.min(.x$cptable[,"xerror"]), "xerror"]),
+    nsplit = map_dbl(model, ~ length(setdiff(unique(.x$frame$var), "<leaf>")))
+  ) |> 
+  arrange(xerror)
+
+results |> dplyr::select(cp, minsplit, minbucket, nsplit, xerror)
+```
+
+```{r}
+best_ctrl <- rpart.control(cp = 0.001, minsplit = 40, minbucket = 10, xval = 12)
+
+best_tree <- rpart(
+  over_500k ~ .,
+  data   = train_dat,
+  method = "class",
+  control = best_ctrl
+)
+```
+
+```{r}
+printcp(best_tree)
+plotcp(best_tree)
+rpart.plot(best_tree, digits = 4)
+```
+
+```{r}
+# --- Variables used in each ---
+cat("Initial tree variables:\n")
+setdiff(unique(tree1$frame$var), "<leaf>")
+
+cat("\nBest tuned tree variables:\n")
+setdiff(unique(best_tree$frame$var), "<leaf>")
+```
+
+```{r}
+# --- Add fitted values (probabilities for "Yes") ---
+train2 <- train_dat |> 
+  dplyr::mutate(
+    fitted_initial = predict(tree1, type = "prob")[, "1"],
+    fitted_best    = predict(best_tree, type = "prob")[, "1"]
+  )
+
+test2 <- test_dat |>
+  dplyr::mutate(
+    fitted_initial = predict(tree1, type = "prob", newdata = test_dat)[, "1"],
+    fitted_best    = predict(best_tree, type = "prob", newdata = test_dat)[, "1"]
+  )
+
+# --- Compute MSE on TRAIN ---
+mse_train_initial <- mean((train2$fitted_initial - as.numeric(train2$over_500k == "1"))^2)
+mse_train_best    <- mean((train2$fitted_best    - as.numeric(train2$over_500k == "1"))^2)
+
+# --- Compute MSE on TEST ---
+mse_test_initial <- mean((test2$fitted_initial - as.numeric(test2$over_500k == "1"))^2)
+mse_test_best    <- mean((test2$fitted_best    - as.numeric(test2$over_500k == "1"))^2)
+
+# --- Print nicely ---
+cat("\n===== TRAIN MSE =====\n")
+cat("Initial tree:", round(mse_train_initial, 6), "\n")
+cat("Best tree   :", round(mse_train_best, 6), "\n")
+
+cat("\n===== TEST MSE =====\n")
+cat("Initial tree:", round(mse_test_initial, 6), "\n")
+cat("Best tree   :", round(mse_test_best, 6), "\n")
+```
+
+# Model Comparisons
+
+```{r}
+levels(train_dat$over_500k)
+```
+
+```{r}
+train_cv <- train_dat |>
+  mutate(over_500k = factor(ifelse(over_500k == "1", "Yes", "No"),
+                            levels = c("Yes","No")))
+test_cv  <- test_dat |>
+  mutate(over_500k = factor(ifelse(over_500k == "1", "Yes", "No"),
+                            levels = c("Yes","No")))
+```
+
+```{r}
+levels(train_cv$over_500k)
+```
+
+```{r}
+myControl <- trainControl(
+  method          = "cv",
+  number          = 10,
+  classProbs      = TRUE,
+  summaryFunction = twoClassSummary,
+  savePredictions = "final"
+)
+```
+
+```{r}
+set.seed(495)
+cv_glm_step <- caret::train(
+  formula(glm_step),
+  data    = train_cv,
+  method  = "glm",
+  family  = binomial(),
+  metric  = "ROC",
+  trControl = myControl
+)
+```
+
+```{r}
+cp_best <- 0.001
+minsplit_best <- 40
+minbucket_best <- 10
+```
+
+```{r}
+set.seed(495)
+cv_best_tree <- caret::train(
+  over_500k ~ .,
+  data     = train_cv,
+  method   = "rpart",
+  metric   = "ROC",
+  trControl = myControl,
+  tuneGrid  = data.frame(cp = cp_best),
+  control   = rpart.control(minsplit = minsplit_best, 
+                            minbucket = minbucket_best, xval = 12)
+)
+```
+
+```{r}
+# use resample function to aggregate metric results from all folds
+resamps <- resamples(list(GLM_Step = cv_glm_step, 
+                          Tree_Best = cv_best_tree))
+summary(resamps)
+```
+
+```{r}
+prob_glm  <- predict(cv_glm_step, newdata = test_cv, type = "prob")[, "Yes"]
+prob_tree <- predict(cv_best_tree, newdata = test_cv, type = "prob")[, "Yes"]
+pred_glm  <- factor(ifelse(prob_glm > 0.5, "Yes", "No"), levels = c("Yes","No"))
+pred_tree <- predict(cv_best_tree, newdata = test_cv)
+
+y_test01 <- as.numeric(test_dat$over_500k == "1")  # original coding for MSE
+mse_test_glm  <- mean((prob_glm  - y_test01)^2)
+mse_test_tree <- mean((prob_tree - y_test01)^2)
+acc_glm  <- mean(pred_glm  == test_cv$over_500k)
+acc_tree <- mean(pred_tree == test_cv$over_500k)
+
+cat("\n=== Hold-out Test Metrics (positive = original '1') ===\n")
+cat("GLM (stepwise):   MSE =", round(mse_test_glm, 6),  " | Acc =", round(acc_glm, 4),  "\n")
+cat("Tree (tuned best): MSE =", round(mse_test_tree, 6), " | Acc =", round(acc_tree, 4), "\n")
+```
+
+because the response is binary, we use logistic regression.

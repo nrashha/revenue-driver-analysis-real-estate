@@ -1,0 +1,2374 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={DAP EDA and Modelling},
+  pdfauthor={Nahian Rashha},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{DAP EDA and Modelling}
+\author{Nahian Rashha}
+\date{today}
+
+\begin{document}
+\maketitle
+
+\section{Exploratory Data Analysis}\label{exploratory-data-analysis}
+
+First, let's examine the data. We also inspect distribution of the price
+variable. We are predicting whether or not price is greater than half a
+million dollars. We need this to be a binary response.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(kchouse, }\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+           id       date   price bedrooms bathrooms sqft_living sqft_lot floors
+1  7129300520 10/13/2014  221900        3      1.00        1180     5650      1
+2  6414100192  12/9/2014  538000        3      2.25        2570     7242      2
+3  5631500400  2/25/2015  180000        2      1.00         770    10000      1
+4  2487200875  12/9/2014  604000        4      3.00        1960     5000      1
+5  1954400510  2/18/2015  510000        3      2.00        1680     8080      1
+6  7237550310  5/12/2014 1230000        4      4.50        5420   101930      1
+7  1321400060  6/27/2014  257500        3      2.25        1715     6819      2
+8  2008000270  1/15/2015  291850        3      1.50        1060     9711      1
+9  2414600126  4/15/2015  229500        3      1.00        1780     7470      1
+10 3793500160  3/12/2015  323000        3      2.50        1890     6560      2
+   waterfront view condition grade sqft_above sqft_basement yr_built
+1           0    0         3     7       1180             0     1955
+2           0    0         3     7       2170           400     1951
+3           0    0         3     6        770             0     1933
+4           0    0         5     7       1050           910     1965
+5           0    0         3     8       1680             0     1987
+6           0    0         3    11       3890          1530     2001
+7           0    0         3     7       1715             0     1995
+8           0    0         3     7       1060             0     1963
+9           0    0         3     7       1050           730     1960
+10          0    0         3     7       1890             0     2003
+   yr_renovated zipcode     lat     long sqft_living15 sqft_lot15
+1             0   98178 47.5112 -122.257          1340       5650
+2          1991   98125 47.7210 -122.319          1690       7639
+3             0   98028 47.7379 -122.233          2720       8062
+4             0   98136 47.5208 -122.393          1360       5000
+5             0   98074 47.6168 -122.045          1800       7503
+6             0   98053 47.6561 -122.005          4760     101930
+7             0   98003 47.3097 -122.327          2238       6819
+8             0   98198 47.4095 -122.315          1650       9711
+9             0   98146 47.5123 -122.337          1780       8113
+10            0   98038 47.3684 -122.031          2390       7570
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{glimpse}\NormalTok{(kchouse)    }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Rows: 21,597
+Columns: 21
+$ id            <dbl> 7129300520, 6414100192, 5631500400, 2487200875, 19544005~
+$ date          <chr> "10/13/2014", "12/9/2014", "2/25/2015", "12/9/2014", "2/~
+$ price         <dbl> 221900, 538000, 180000, 604000, 510000, 1230000, 257500,~
+$ bedrooms      <int> 3, 3, 2, 4, 3, 4, 3, 3, 3, 3, 3, 2, 3, 3, 5, 4, 3, 4, 2,~
+$ bathrooms     <dbl> 1.00, 2.25, 1.00, 3.00, 2.00, 4.50, 2.25, 1.50, 1.00, 2.~
+$ sqft_living   <int> 1180, 2570, 770, 1960, 1680, 5420, 1715, 1060, 1780, 189~
+$ sqft_lot      <int> 5650, 7242, 10000, 5000, 8080, 101930, 6819, 9711, 7470,~
+$ floors        <dbl> 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 1.0, 2.0, 1.0, 1~
+$ waterfront    <int> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,~
+$ view          <int> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0,~
+$ condition     <int> 3, 3, 3, 5, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 3, 3, 3, 4, 4,~
+$ grade         <int> 7, 7, 6, 7, 8, 11, 7, 7, 7, 7, 8, 7, 7, 7, 7, 9, 7, 7, 7~
+$ sqft_above    <int> 1180, 2170, 770, 1050, 1680, 3890, 1715, 1060, 1050, 189~
+$ sqft_basement <int> 0, 400, 0, 910, 0, 1530, 0, 0, 730, 0, 1700, 300, 0, 0, ~
+$ yr_built      <int> 1955, 1951, 1933, 1965, 1987, 2001, 1995, 1963, 1960, 20~
+$ yr_renovated  <int> 0, 1991, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,~
+$ zipcode       <int> 98178, 98125, 98028, 98136, 98074, 98053, 98003, 98198, ~
+$ lat           <dbl> 47.5112, 47.7210, 47.7379, 47.5208, 47.6168, 47.6561, 47~
+$ long          <dbl> -122.257, -122.319, -122.233, -122.393, -122.045, -122.0~
+$ sqft_living15 <int> 1340, 1690, 2720, 1360, 1800, 4760, 2238, 1650, 1780, 23~
+$ sqft_lot15    <int> 5650, 7639, 8062, 5000, 7503, 101930, 6819, 9711, 8113, ~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dim}\NormalTok{(kchouse)            }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 21597    21
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(kchouse)   }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1] "id"            "date"          "price"         "bedrooms"     
+ [5] "bathrooms"     "sqft_living"   "sqft_lot"      "floors"       
+ [9] "waterfront"    "view"          "condition"     "grade"        
+[13] "sqft_above"    "sqft_basement" "yr_built"      "yr_renovated" 
+[17] "zipcode"       "lat"           "long"          "sqft_living15"
+[21] "sqft_lot15"   
+\end{verbatim}
+
+So, there are 21,597 observations or residential property sales (a
+single home transaction) in King County, Washington, recorded between
+May 2014 and May 2015. There are 21 columns or vairables in the dataset.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{favstats}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ price, }\AttributeTok{data =}\NormalTok{ kchouse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   min     Q1 median     Q3     max     mean       sd     n missing
+ 78000 322000 450000 645000 7700000 540296.6 367368.1 21597       0
+\end{verbatim}
+
+\subsection{Price}\label{price}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# inspect original distribution of outcome variable price}
+\CommentTok{\# we will inspect sale prices in thousands of dollars}
+\NormalTok{kchouse }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ price }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}
+    \AttributeTok{bins =} \DecValTok{60}\NormalTok{,}
+    \AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{"white"}\NormalTok{,}
+    \AttributeTok{alpha =} \FloatTok{0.8}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Distribution of Home Sale Prices"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Price (in thousands of USD)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Count"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-7-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# converting price into a binary response}
+\CommentTok{\# create binary response: 1 if price \textgreater{} 500k, else 0}
+\CommentTok{\# keep a numeric version of the response for ease of EDA}
+
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kchouse }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \CommentTok{\# numeric version (for EDA, plotting, prop tables)}
+    \AttributeTok{over\_500k\_num =} \FunctionTok{case\_when}\NormalTok{(}
+      \SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(price) }\SpecialCharTok{\&}\NormalTok{ price }\SpecialCharTok{\textgreater{}} \DecValTok{500000}  \SpecialCharTok{\textasciitilde{}} \DecValTok{1}\NormalTok{,}
+      \SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(price) }\SpecialCharTok{\&}\NormalTok{ price }\SpecialCharTok{\textless{}=} \DecValTok{500000} \SpecialCharTok{\textasciitilde{}} \DecValTok{0}\NormalTok{,}
+      \ConstantTok{TRUE} \SpecialCharTok{\textasciitilde{}} \ConstantTok{NA\_real\_}
+\NormalTok{    ),}
+    \CommentTok{\# factor version (for modeling)}
+    \AttributeTok{over\_500k =} \FunctionTok{factor}\NormalTok{(over\_500k\_num, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"}\NormalTok{, }\StringTok{"1"}\NormalTok{))}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k, }\AttributeTok{useNA =} \StringTok{"ifany"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    0     1 
+12546  9051 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+       0        1 
+0.580914 0.419086 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(kcnew}\SpecialCharTok{|\textgreater{}} 
+       \FunctionTok{select}\NormalTok{(price, over\_500k\_num, over\_500k))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    price over_500k_num over_500k
+1  221900             0         0
+2  538000             1         1
+3  180000             0         0
+4  604000             1         1
+5  510000             1         1
+6 1230000             1         1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# inspect class balances in new binary response}
+
+\FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    0     1 
+12546  9051 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+       0        1 
+0.580914 0.419086 
+\end{verbatim}
+
+Class imbalance doesn't appear to be an issue.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# barplot for distribution visual}
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Homes Over vs. Under $500K"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"0 = Under $500K, 1 = Over $500K"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Count"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-11-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# inspect missing values: sum across columns would be NA in that case}
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(kcnew))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+           id          date         price      bedrooms     bathrooms 
+            0             0             0             0             0 
+  sqft_living      sqft_lot        floors    waterfront          view 
+            0             0             0             0             0 
+    condition         grade    sqft_above sqft_basement      yr_built 
+            0             0             0             0             0 
+ yr_renovated       zipcode           lat          long sqft_living15 
+            0             0             0             0             0 
+   sqft_lot15 over_500k_num     over_500k 
+            0             0             0 
+\end{verbatim}
+
+No missing values found. Let's proceed.
+
+\subsection{date}\label{date}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{date)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "character"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{date)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Length     Class      Mode 
+    21597 character character 
+\end{verbatim}
+
+Since the dataset reflects houses sold in King County from May 2014-May
+2015, the date variable likely doesn't capture any long-term or year by
+year trends in relation to the desired outcome variable of whether or
+not a house was sold for than 500k USD. We will exclude it within our
+modelling process.
+
+\subsection{yr\_built}\label{yr_built}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{yr\_built)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{yr\_built)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1900    1951    1975    1971    1997    2015 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ yr\_built)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of Year Built"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Year Built"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-17-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }\AttributeTok{y =}\NormalTok{ yr\_built, }\AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"yr\_built by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Year Built"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-18-1.pdf}
+
+The variable \texttt{yr\_built} is numeric and represents the
+construction year of the property. The distribution shows mild left
+skew, with most homes built between the 1950s and 2000s and a small tail
+of older houses extending back to 1900.
+
+Boxplots by \texttt{over\_500k} reveal that the two classes overlap
+substantially: the box for higher-priced homes
+(\texttt{over\_500k\ =\ 1}) is slightly wider and shifted upward, but it
+entirely covers the box for the lower-priced group
+(\texttt{over\_500k\ =\ 0}). The medians differ only slightly (just
+below vs.~just above 1975), suggesting that while newer homes tend to
+sell for more, year built alone is not a strong discriminator of price
+category. We will retain this variable for modelling but will proceed
+with caution due to the spread in the two classes being roughly the same
+across years the houses were built in.
+
+\subsection{yr\_renovated}\label{yr_renovated}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{yr\_renovated)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{yr\_renovated)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   0.00    0.00    0.00   84.46    0.00 2015.00 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{renovated =} \FunctionTok{factor}\NormalTok{(}\FunctionTok{ifelse}\NormalTok{(yr\_renovated }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{),}
+                            \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+                            \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"}\NormalTok{, }\StringTok{"1"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }\AttributeTok{fill =}\NormalTok{ renovated)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{position =} \StringTok{"fill"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Proportion Renovated by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Proportion Renovated"}\NormalTok{,}
+       \AttributeTok{fill =} \StringTok{"Renovated"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{13}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-22-1.pdf}
+
+The variable yr\_renovated is numeric, recording the year a home was
+last renovated. Its distribution is extremely sparse, with most
+observations equal to 0, indicating no renovation. The mean value of
+84.47 simply reflects a few nonzero renovation years (up to 2015)
+pulling the average upward. The median and both quartiles are 0,
+confirming that the vast majority of homes in the dataset have never
+been renovated. Boxplots (if drawn) would show a long right tail with
+only a small number of nonzero values.
+
+Because of this strong zero inflation and the fact that renovation year
+as a numeric value has little continuous meaning (a home renovated in
+1980 vs.~2005 is not comparable linearly), treating this variable as
+numeric is not appropriate. We will instead convert yr\_renovated into a
+binary indicator of whether or not the house was renovated at all. The
+transformation reveals that an overwhelming majority of homes did not
+undergo renovation at all, but among those who did, a higher proportion
+was likely to have been sold for over 500k USD. So, we retain this
+transformed variable for modelling purposes.
+
+\subsection{zip}\label{zip}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{zipcode)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{zipcode)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  98001   98033   98065   98078   98118   98199 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{length}\NormalTok{(}\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{zipcode))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 70
+\end{verbatim}
+
+The variable \texttt{zipcode} is a categorical identifier for each
+property's geographic area, with \textbf{70 unique levels} across the
+dataset. While location is intuitively important for housing prices,
+including \texttt{zipcode} directly in the model would introduce
+\textbf{69 dummy variables}, leading to overparameterization and making
+coefficient interpretation infeasible.
+
+Furthermore, grouping or encoding zipcodes based on average sale price
+or similar metrics would \textbf{leak outcome information} (since the
+dependent variable is price-related), invalidating model inference. We
+will exclude this predictor from modelling at this stage, and instead
+attempt to encode geographical information using other variables.
+
+\subsection{latitude (lat) and longitude
+(long)}\label{latitude-lat-and-longitude-long}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{long)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "numeric"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{lat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "numeric"
+\end{verbatim}
+
+Thinking about whether or not we want to include these.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# inspecting latitude/longitude ranges for King\textquotesingle{}s County}
+\FunctionTok{summary}\NormalTok{(kcnew[, }\FunctionTok{c}\NormalTok{(}\StringTok{"lat"}\NormalTok{, }\StringTok{"long"}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      lat             long       
+ Min.   :47.16   Min.   :-122.5  
+ 1st Qu.:47.47   1st Qu.:-122.3  
+ Median :47.57   Median :-122.2  
+ Mean   :47.56   Mean   :-122.2  
+ 3rd Qu.:47.68   3rd Qu.:-122.1  
+ Max.   :47.78   Max.   :-121.3  
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# full Washington state map }
+\NormalTok{wa\_map }\OtherTok{\textless{}{-}} \FunctionTok{map\_data}\NormalTok{(}\StringTok{"state"}\NormalTok{, }\AttributeTok{region =} \StringTok{"washington"}\NormalTok{)}
+
+\NormalTok{king\_county }\OtherTok{\textless{}{-}} \FunctionTok{map\_data}\NormalTok{(}\StringTok{"county"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(region }\SpecialCharTok{==} \StringTok{"washington"}\NormalTok{, subregion }\SpecialCharTok{==} \StringTok{"king"}\NormalTok{)}
+
+\CommentTok{\# buffer region to ensure all price points appear }
+\NormalTok{buffer }\OtherTok{\textless{}{-}} \FloatTok{0.08}
+\NormalTok{xlim\_vals }\OtherTok{\textless{}{-}} \FunctionTok{range}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{long, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{buffer, buffer)}
+\NormalTok{ylim\_vals }\OtherTok{\textless{}{-}} \FunctionTok{range}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{lat,  }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{buffer, buffer)}
+
+\FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_polygon}\NormalTok{(}\AttributeTok{data =}\NormalTok{ wa\_map,}
+               \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ long, }\AttributeTok{y =}\NormalTok{ lat, }\AttributeTok{group =}\NormalTok{ group),}
+               \AttributeTok{colour =} \StringTok{"white"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"grey90"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_polygon}\NormalTok{(}\AttributeTok{data =}\NormalTok{ king\_county,}
+               \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ long, }\AttributeTok{y =}\NormalTok{ lat, }\AttributeTok{group =}\NormalTok{ group),}
+               \AttributeTok{colour =} \StringTok{"white"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"grey70"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{data =}\NormalTok{ kcnew,}
+             \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ long, }\AttributeTok{y =}\NormalTok{ lat, }\AttributeTok{color =} \FunctionTok{factor}\NormalTok{(over\_500k)),}
+             \AttributeTok{shape =} \DecValTok{16}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.7}\NormalTok{, }\AttributeTok{stroke =} \DecValTok{0}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_quickmap}\NormalTok{(}\AttributeTok{xlim =}\NormalTok{ xlim\_vals, }\AttributeTok{ylim =}\NormalTok{ ylim\_vals) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"King County Home Sales (Extended Margins)"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Longitude"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Latitude"}\NormalTok{,}
+       \AttributeTok{color =} \StringTok{"Over $500K?"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-28-1.pdf}
+
+Latitude and longitude values fall entirely within King County's
+expected geographic bounds (47.1--47.8 °N, --122.6 -- --121.0 °W),
+indicating no spatial outliers. It is observable from the map that these
+coordinates capture meaningful location variation.
+
+\subsubsection{latitude}\label{latitude}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{lat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  47.16   47.47   47.57   47.56   47.68   47.78 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ lat)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of Latitude"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Latitude"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-30-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }\AttributeTok{y =}\NormalTok{ lat, }\AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Latitude by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Latitude"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-31-1.pdf}
+
+\subsubsection{longitude}\label{longitude}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{long)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ -122.5  -122.3  -122.2  -122.2  -122.1  -121.3 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ long)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of Longitude"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Longitude"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-33-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }\AttributeTok{y =}\NormalTok{ long, }\AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Longitude by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Longitude"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-34-1.pdf}
+
+We will retain both \texttt{lat} and \texttt{long} as numeric
+predictors, as latitude shows a visible relationship with price class
+and longitude may still contribute marginally. However, since spatial
+effects are likely to be nonlinear, these variables may be most
+informative when fitting trees rather than GLM's. For the baseline
+model, we will not transform or remove them but may consider adding an
+interaction term (\texttt{long\ ×\ lat}) if model diagnostics suggest
+residual spatial patterns.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ lat, }\AttributeTok{y =} \FunctionTok{as.numeric}\NormalTok{(over\_500k), }\AttributeTok{color =} \FunctionTok{cut}\NormalTok{(long, }\DecValTok{5}\NormalTok{))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"loess"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Proportion Over $500k vs Latitude, Grouped by Longitude Bands"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Latitude"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Proportion Over $500k"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Longitude Bands"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+`geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-35-1.pdf}
+
+The above interaction plot reveals that there exists some influence of
+latitude on home price across various longitudes Hence, the effect of
+one coordinate depends on the other, suggesting a meaningful
+\textbf{interaction between \texttt{lat} and \texttt{long}}. The map
+also suggests that since many of the over 500k USD priced homes are
+concentrated in specific geographical areas, latitudes and longitudes
+may have some kind of interaction between them. Moving forward, we will
+include an interaction term between the two for the modelling phase.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{long\_lat\_interaction =}\NormalTok{ long }\SpecialCharTok{*}\NormalTok{ lat)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Waterfront}\label{waterfront}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{waterfront)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+Maybe waterfront houses sell for higher than 500k more often. Let's
+check.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# cross{-}tabulate and convert to tibble}
+\NormalTok{kc\_tab\_water }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(}
+  \AttributeTok{waterfront =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{waterfront),}
+  \AttributeTok{over\_500k  =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+\NormalTok{)}
+
+\NormalTok{kc\_tab\_water}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+          over_500k
+waterfront     0     1
+         0 12532  8902
+         1    14   149
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# proportions within each waterfront level}
+\NormalTok{prop\_over\_500k\_by\_water }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_water, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# convert to tibble for reporting}
+\NormalTok{waterfront\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{waterfront =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_water),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_water),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_water[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_water, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{waterfront\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 2 x 4
+  waterfront total over_500k prop_over_500k
+  <chr>      <dbl>     <int>          <dbl>
+1 0          21434      8902          0.415
+2 1            163       149          0.914
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew}\SpecialCharTok{$}\NormalTok{waterfront }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{waterfront,}
+                           \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+                           \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No"}\NormalTok{, }\StringTok{"Yes"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+That looks to be the case. So, the `waterfront' variable shows a strong
+relationship with price: 91.4\% of waterfront homes sold for over
+\$500K, compared to just 41.5\% of non-waterfront homes. The variable is
+cleanly coded (0/1) with no missing values. Given its clear predictive
+value and data quality, we will retain it after transforming its
+original integer form into a binary predictor of the outcome variable in
+our initial modelling phase.
+
+\subsection{View}\label{view}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{view)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(view))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of \textquotesingle{}view\textquotesingle{} Ratings"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"View Rating (0 = None, 4 = Excellent)"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-42-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# cross{-}tabulate and convert to tibble}
+\NormalTok{kc\_tab\_view }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(}
+  \AttributeTok{view =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{view),}
+  \AttributeTok{over\_500k =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+\NormalTok{)}
+
+\NormalTok{kc\_tab\_view}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    over_500k
+view     0     1
+   0 12082  7393
+   1    86   246
+   2   265   696
+   3    93   417
+   4    20   299
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# proportions within each view level}
+\NormalTok{prop\_over\_500k\_by\_view }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_view, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# convert to tibble for reporting}
+\NormalTok{view\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{view =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_view),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_view),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_view[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_view, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{view\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 5 x 4
+  view  total over_500k prop_over_500k
+  <chr> <dbl>     <int>          <dbl>
+1 0     19475      7393          0.38 
+2 1       332       246          0.741
+3 2       961       696          0.724
+4 3       510       417          0.818
+5 4       319       299          0.937
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew}\SpecialCharTok{$}\NormalTok{view }\OtherTok{\textless{}{-}} \FunctionTok{ordered}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{view,}
+                      \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{),}
+                      \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"}\NormalTok{, }\StringTok{"1"}\NormalTok{, }\StringTok{"2"}\NormalTok{, }\StringTok{"3"}\NormalTok{, }\StringTok{"4"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{view)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "ordered" "factor" 
+\end{verbatim}
+
+The `view' variable takes on five ordered levels (0--4), representing
+increasing view quality. The share of homes sold for over \$500K rises
+sharply with higher view ratings: from 38.0\% among homes with no view
+(`view' = 0) to 93.7\% among those with excellent views (`view' = 4).
+This strong monotonic increase indicates that `view' is a highly
+informative predictor of price. We will retain it in the initial
+modelling phase as an ordinal categorical variable, transforming it from
+its original integer classification.
+
+\subsection{Bedrooms}\label{bedrooms}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{bedrooms)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# distribution}
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ bedrooms)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{binwidth =} \DecValTok{1}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of Bedrooms"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Number of Bedrooms"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-48-1.pdf}
+
+Distribution of the numeric `bedrooms' predictor appears to be very
+heavily left-skewed. Let's inspect the exactly how many houses sold had
+more than 10 bedrooms.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(bedrooms }\SpecialCharTok{\textgreater{}} \DecValTok{10}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(bedrooms, over\_500k, price)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  bedrooms over_500k  price
+1       11         1 520000
+2       33         1 640000
+\end{verbatim}
+
+There are just two houses sold with over 10 bedrooms. A house with 11
+bedrooms sold for just over 500k USD while the house with the highest
+number of bedrooms (33) sold for `just' 640k USD. A selling price of
+640k USD for a house with such a high number of bedrooms appears to be
+relatively low, indicating possible data-entry issues, especially
+considering that 33\% of houses with 3 bedrooms did sell for over 500k
+USD. Let's inspect the number of bedrooms for the houses sold at the
+highest 100 prices.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{top100 }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(price)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{slice\_head}\NormalTok{(}\AttributeTok{n =} \DecValTok{100}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(price, bedrooms)}
+
+\NormalTok{top100}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      price bedrooms
+1   7700000        6
+2   7060000        5
+3   6890000        6
+4   5570000        5
+5   5350000        5
+6   5300000        6
+7   5110000        5
+8   4670000        5
+9   4500000        5
+10  4490000        4
+11  4210000        5
+12  4000000        4
+13  3850000        4
+14  3800000        5
+15  3800000        3
+16  3710000        4
+17  3650000        6
+18  3650000        5
+19  3640000        4
+20  3640000        5
+21  3600000        3
+22  3570000        5
+23  3420000        5
+24  3400000        3
+25  3400000        4
+26  3400000        4
+27  3350000        5
+28  3300000        5
+29  3300000        3
+30  3300000        5
+31  3300000        8
+32  3280000        2
+33  3200000        7
+34  3200000        6
+35  3200000        3
+36  3200000        4
+37  3200000        4
+38  3170000        5
+39  3120000        3
+40  3100000        3
+41  3100000        6
+42  3100000        5
+43  3080000        4
+44  3070000        3
+45  3070000        5
+46  3000000        5
+47  3000000        4
+48  3000000        5
+49  3000000        3
+50  3000000        5
+51  3000000        4
+52  2980000        5
+53  2950000        4
+54  2950000        5
+55  2950000        4
+56  2950000        5
+57  2950000        4
+58  2920000        4
+59  2900000        4
+60  2900000        5
+61  2900000        4
+62  2900000        5
+63  2890000        4
+64  2890000        7
+65  2890000        5
+66  2880000        4
+67  2850000        4
+68  2800000        5
+69  2750000        5
+70  2750000        4
+71  2750000        4
+72  2730000        4
+73  2720000        4
+74  2700000        5
+75  2700000        5
+76  2700000        4
+77  2700000        4
+78  2700000        5
+79  2680000        5
+80  2650000        4
+81  2640000        5
+82  2630000        6
+83  2600000        4
+84  2600000        3
+85  2580000        4
+86  2580000        4
+87  2580000        5
+88  2570000        4
+89  2560000        4
+90  2550000        4
+91  2540000        4
+92  2540000        5
+93  2540000        4
+94  2540000        5
+95  2530000        4
+96  2530000        4
+97  2510000        3
+98  2500000        5
+99  2500000        4
+100 2500000        4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# bedrooms distribution among those top 10}
+\NormalTok{top100\_bedrooms }\OtherTok{\textless{}{-}}\NormalTok{ top100 }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{count}\NormalTok{(bedrooms, }\AttributeTok{name =} \StringTok{"n"}\NormalTok{) }
+
+\NormalTok{top100\_bedrooms}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  bedrooms  n
+1        2  1
+2        3 11
+3        4 40
+4        5 38
+5        6  7
+6        7  2
+7        8  1
+\end{verbatim}
+
+The houses sold at the 100 highest prices had bedrooms ranging from 2-8.
+At this stage, it is likely that the house with 33 bedrooms may have
+been a data-entry error. To remain safe, we will exclude this
+observation from the modelling phase.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(bedrooms }\SpecialCharTok{!=} \DecValTok{33}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{min\_bedrooms =} \FunctionTok{min}\NormalTok{(bedrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{median\_bedrooms =} \FunctionTok{median}\NormalTok{(bedrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{mean\_bedrooms =} \FunctionTok{mean}\NormalTok{(bedrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{max\_bedrooms =} \FunctionTok{max}\NormalTok{(bedrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  min_bedrooms median_bedrooms mean_bedrooms max_bedrooms
+1            1               3      3.371828           11
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# cross{-}tabulate and convert to tibble}
+\NormalTok{kc\_tab\_bed }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(}
+  \AttributeTok{bedrooms =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{bedrooms),}
+  \AttributeTok{over\_500k =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+\NormalTok{)}
+
+\CommentTok{\# row{-}wise proportions (within each bedroom level)}
+\NormalTok{prop\_over\_500k\_by\_bed }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_bed, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# tidy tibble for reporting}
+\NormalTok{bedrooms\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{bedrooms =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_bed),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_bed),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_bed[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_bed, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{bedrooms\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 11 x 4
+   bedrooms total over_500k prop_over_500k
+   <chr>    <dbl>     <int>          <dbl>
+ 1 1          196        22          0.112
+ 2 2         2760       628          0.228
+ 3 3         9824      3270          0.333
+ 4 4         6882      3851          0.56 
+ 5 5         1601      1050          0.656
+ 6 6          272       182          0.669
+ 7 7           38        29          0.763
+ 8 8           13         9          0.692
+ 9 9            6         5          0.833
+10 10           3         3          1    
+11 11           1         1          1    
+\end{verbatim}
+
+The number of bedrooms is left skewed, with the median number of
+bedrooms being 3. However, we will not pursue a log-transformation here
+since this is an ordinal numeric variable and the transformation will
+make interpretations difficult when modelling. The bedrooms variable
+shows a clear positive association with sale price. The proportion of
+homes selling for over 500k USD rises steadily from 11.2\% among
+one-bedroom homes to 65.6\% for five-bedroom homes. For homes with 6 or
+more bedrooms, upto 11 bedrooms, we see that the percentage of homes
+sold for over 500k USD ranges from 66.9 to 100\%. Although, the
+relationship between the binary outcome and bedrooms within the range of
+6-11 is not exactly simply linear. Overall, this pattern indicates that
+larger homes are moderately more likely to fall in the higher-price
+category. We will therefore treat `bedrooms' variable as a numeric
+predictor in the initial modeling phase.
+
+\subsection{Bathrooms}\label{bathrooms}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{bathrooms)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "numeric"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sort}\NormalTok{(}\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{bathrooms))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1] 0.50 0.75 1.00 1.25 1.50 1.75 2.00 2.25 2.50 2.75 3.00 3.25 3.50 3.75 4.00
+[16] 4.25 4.50 4.75 5.00 5.25 5.50 5.75 6.00 6.25 6.50 6.75 7.50 7.75 8.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bathroom\_counts }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{count}\NormalTok{(bathrooms, }\AttributeTok{name =} \StringTok{"count"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{prop =} \FunctionTok{round}\NormalTok{(count }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(count), }\DecValTok{3}\NormalTok{))}
+
+\NormalTok{bathroom\_counts}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   bathrooms count  prop
+1       0.50     4 0.000
+2       0.75    71 0.003
+3       1.00  3851 0.178
+4       1.25     9 0.000
+5       1.50  1445 0.067
+6       1.75  3047 0.141
+7       2.00  1930 0.089
+8       2.25  2047 0.095
+9       2.50  5377 0.249
+10      2.75  1185 0.055
+11      3.00   753 0.035
+12      3.25   589 0.027
+13      3.50   731 0.034
+14      3.75   155 0.007
+15      4.00   136 0.006
+16      4.25    79 0.004
+17      4.50   100 0.005
+18      4.75    23 0.001
+19      5.00    21 0.001
+20      5.25    13 0.001
+21      5.50    10 0.000
+22      5.75     4 0.000
+23      6.00     6 0.000
+24      6.25     2 0.000
+25      6.50     2 0.000
+26      6.75     2 0.000
+27      7.50     1 0.000
+28      7.75     1 0.000
+29      8.00     2 0.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# visualize distribution}
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ bathrooms)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{binwidth =} \FloatTok{0.25}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of Bathrooms"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Number of Bathrooms"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-57-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# cross{-}tabulate bathrooms vs over\_500k}
+\NormalTok{kc\_tab\_bath }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(}
+  \AttributeTok{bathrooms =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{bathrooms),}
+  \AttributeTok{over\_500k =} \FunctionTok{as.factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{min\_bathrooms =} \FunctionTok{min}\NormalTok{(bathrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{median\_bathrooms =} \FunctionTok{median}\NormalTok{(bathrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{mean\_bathrooms =} \FunctionTok{mean}\NormalTok{(bathrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{max\_bathrooms =} \FunctionTok{max}\NormalTok{(bathrooms, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{    )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  min_bathrooms median_bathrooms mean_bathrooms max_bathrooms
+1           0.5             2.25       2.115843             8
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# proportion of homes over 500K within each bathroom level}
+\NormalTok{prop\_over\_500k\_by\_bath }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_bath, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# tidy tibble summary}
+\NormalTok{bathrooms\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{bathrooms =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_bath),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_bath),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_bath[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_bath, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{bathrooms\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 29 x 4
+   bathrooms total over_500k prop_over_500k
+   <chr>     <dbl>     <int>          <dbl>
+ 1 0.5           4         0          0    
+ 2 0.75         71         8          0.113
+ 3 1          3851       567          0.147
+ 4 1.25          9         5          0.556
+ 5 1.5        1445       336          0.233
+ 6 1.75       3047      1025          0.336
+ 7 2          1930       662          0.343
+ 8 2.25       2047       875          0.427
+ 9 2.5        5377      2655          0.494
+10 2.75       1185       787          0.664
+# i 19 more rows
+\end{verbatim}
+
+Similar to bedrooms, the number of bathrooms is left skewed, with the
+median number of bedrooms being 2.25. However, we will not pursue a
+log-transformation here since this is an ordinal numeric variable and
+the transformation will make interpretations difficult when modelling.
+The proportion of homes selling for over \$500k USD appears to increase,
+in a somewhat non-linear fashion, with the number of bathrooms, rising
+from roughly 15\% among one-bath homes to over 90\% for homes with four
+or more bathrooms. This pattern indicates that `bathrooms' could be a
+meaningful predictor of the binary outcome. We will retain it for
+further modelling.
+
+\subsection{Floors}\label{floors}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "numeric"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 1.0 2.0 1.5 3.0 2.5 3.5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.000   1.000   1.500   1.494   2.000   3.500 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ floors)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of Floors"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Number of Floors"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-62-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# contingency table}
+\NormalTok{kc\_tab\_floors }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors, kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+
+\CommentTok{\# proportions within each floors level}
+\NormalTok{prop\_over\_500k\_by\_floors }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_floors, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# convert to tibble for reporting}
+\NormalTok{floors\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{floors =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_floors),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_floors),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_floors[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_floors, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{floors\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 6 x 4
+  floors total over_500k prop_over_500k
+  <chr>  <dbl>     <int>          <dbl>
+1 1      10672      3067          0.287
+2 1.5     1910      1005          0.526
+3 2       8235      4557          0.553
+4 2.5      161       129          0.801
+5 3        611       287          0.47 
+6 3.5        7         5          0.714
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew}\SpecialCharTok{$}\NormalTok{floors }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors,}
+                       \AttributeTok{levels =} \FunctionTok{sort}\NormalTok{(}\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors)))}
+
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{floors)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "factor"
+\end{verbatim}
+
+The median number of floors in houses sold in King County is 3.5. The
+number of floors shows a nonlinear association with house prices. About
+28.7\% of houses with \textbf{1 floor} are priced above \$500k, while
+those with \textbf{2--2.5 floors} exceed \textbf{55--80\%}. The trend is
+not strictly monotonic at higher levels: at 3 floors, it dips to 47\%
+and rises again at 3.5 floors to 71.4\%. We will convert into a
+categorical variable from its original integer classification.
+
+\subsection{Condition}\label{condition}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{condition)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{condition)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 3 5 4 1 2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{condition)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1.00    3.00    3.00    3.41    4.00    5.00 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(condition))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of \textquotesingle{}condition\textquotesingle{} Ratings"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"\textquotesingle{}condition\textquotesingle{} Ratings"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-67-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# contingency table}
+\NormalTok{kc\_tab\_condition }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{condition, kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+
+\CommentTok{\# proportions within each condition level}
+\NormalTok{prop\_over\_500k\_by\_condition }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_condition, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# convert to tibble for reporting}
+\NormalTok{condition\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{condition =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_condition),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_condition),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_condition[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_condition, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{condition\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 5 x 4
+  condition total over_500k prop_over_500k
+  <chr>     <dbl>     <int>          <dbl>
+1 1            29         5          0.172
+2 2           170        21          0.124
+3 3         14020      5865          0.418
+4 4          5677      2259          0.398
+5 5          1700       900          0.529
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew}\SpecialCharTok{$}\NormalTok{condition }\OtherTok{\textless{}{-}} \FunctionTok{ordered}\NormalTok{(}
+\NormalTok{  kcnew}\SpecialCharTok{$}\NormalTok{condition,}
+  \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{5}\NormalTok{),}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"1"}\NormalTok{, }\StringTok{"2"}\NormalTok{, }\StringTok{"3"}\NormalTok{, }\StringTok{"4"}\NormalTok{, }\StringTok{"5"}\NormalTok{)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The `condition' vairable ranges from Poor (1) to Excellent (5), with the
+median rating being 3. Only a handful of homes fall into the lowest two
+categories. Houses appear to be priced over 500k USD more frequently or
+with higher proportions with higher condition ratings. but the pattern
+is not strictly linear: homes rated Average or Good show similar
+proportions of prices above \$500 k, while This suggests that overall
+upkeep matters when predicting the binary outcome. `condition' is an
+ordinal categorical variable and we will treat it as an ordered factor
+in modeling. This preserves the ranking of condition levels while
+avoiding the unrealistic assumption that a one-unit numeric increase
+represents a constant effect on price.
+
+\subsection{Grade}\label{grade}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{grade)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{grade)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1]  7  6  8 11  9  5 10 12  4  3 13
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{grade)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  3.000   7.000   7.000   7.658   8.000  13.000 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(grade))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of \textquotesingle{}grade\textquotesingle{} Ratings"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"\textquotesingle{}grade\textquotesingle{} Ratings"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-72-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# contingency table}
+\NormalTok{kc\_tab\_grade }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{grade, kcnew}\SpecialCharTok{$}\NormalTok{over\_500k)}
+
+\CommentTok{\# proportions within each condition level}
+\NormalTok{prop\_over\_500k\_by\_grade }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(kc\_tab\_grade, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{)[, }\StringTok{"1"}\NormalTok{]}
+
+\CommentTok{\# convert to tibble for reporting}
+\NormalTok{grade\_summary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{grade =} \FunctionTok{rownames}\NormalTok{(kc\_tab\_grade),}
+  \AttributeTok{total =} \FunctionTok{rowSums}\NormalTok{(kc\_tab\_grade),}
+  \AttributeTok{over\_500k =}\NormalTok{ kc\_tab\_grade[, }\StringTok{"1"}\NormalTok{],}
+  \AttributeTok{prop\_over\_500k =} \FunctionTok{round}\NormalTok{(prop\_over\_500k\_by\_grade, }\DecValTok{3}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{grade\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 11 x 4
+   grade total over_500k prop_over_500k
+   <chr> <dbl>     <int>          <dbl>
+ 1 3         1         0          0    
+ 2 4        27         0          0    
+ 3 5       242        12          0.05 
+ 4 6      2038       120          0.059
+ 5 7      8973      1992          0.222
+ 6 8      6065      3137          0.517
+ 7 9      2615      2187          0.836
+ 8 10     1134      1102          0.972
+ 9 11      399       398          0.997
+10 12       89        89          1    
+11 13       13        13          1    
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew}\SpecialCharTok{$}\NormalTok{grade }\OtherTok{\textless{}{-}} \FunctionTok{ordered}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{grade,}
+                       \AttributeTok{levels =} \FunctionTok{sort}\NormalTok{(}\FunctionTok{unique}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{grade)))}
+\end{Highlighting}
+\end{Shaded}
+
+For the King County sold houses, grades assigned to them by the county
+range from 3 (low quality) to 13 (high-end or luxury). The median grade
+is a 7, and the proportion of houses priced above \$500 k rises sharply
+across as we observe houses with grades higher than 7. The trend also
+appears to be somewhat linear. Beyond grade 10, nearly all homes (90\%
+or above from respective grade classes) exceed the \$500 k threshold,
+revealing a strong relationship between grade and the binary outcome.
+This suggests that King County's grading system affects selling prices
+of homes in the market, but beyond a grade of 10, the effect is
+diminishing. We will retain this as an ordinal categorical variable for
+our modelling process, transforming it from its original integer
+classification.
+
+\subsection{sqft\_living}\label{sqft_living}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_living)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_living)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    370    1430    1910    2080    2550   13540 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sqft\_living)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of sqft\_living"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Living area (sqft)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-77-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Boxplot comparison}
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }\AttributeTok{y =}\NormalTok{ sqft\_living, }\AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"sqft\_living by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Living area (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-78-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Mean comparison table}
+\FunctionTok{aggregate}\NormalTok{(sqft\_living }\SpecialCharTok{\textasciitilde{}}\NormalTok{ over\_500k, }\AttributeTok{data =}\NormalTok{ kcnew, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  over_500k sqft_living
+1         0    1668.948
+2         1    2650.660
+\end{verbatim}
+
+The variable \texttt{sqft\_living} represents the total interior living
+space in square feet. It is numeric and displays a right-skewed
+distribution, with median square footage being 1910 and a small number
+of very large homes extending the tail.
+
+Boxplots comparing \texttt{sqft\_living} across the binary outcome
+\texttt{over\_500k} reveal substantial variability between classes. The
+box corresponding to homes priced over \$500K
+(\texttt{over\_500k\ =\ 1}) is wider, with a higher median and longer
+upper whiskers, indicating that more expensive homes tend to have
+greater living area and more dispersion in size. Several high-end
+outliers appear in this group, but these represent genuinely large,
+luxury homes rather than data errors. Hence, we will retain them for
+modeling. Because of the observed right skew, we will apply a log
+transformation to reduce the influence of extreme values and stabilize
+variance before modeling.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{log\_sqft\_living =} \FunctionTok{log}\NormalTok{(sqft\_living))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ log\_sqft\_living)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of log(sqft\_living)"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"log(sqft\_living"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-80-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ log\_sqft\_living, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"log\_sqft\_living by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Living area (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{13}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+        \AttributeTok{legend.position =} \StringTok{"none"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-81-1.pdf}
+
+After applying a log transformation to \texttt{sqft\_living}, the
+distribution becomes more symmetric and the spread between the two price
+categories (\texttt{over\_500k}) becomes more comparable. The boxplots
+for both classes now have similar widths, indicating reduced variance
+and a more balanced scale across price groups.
+
+However, the median for \texttt{over\_500k\ =\ 1} remains higher,
+confirming that homes priced above \$500K still tend to have larger
+living areas on average --- a relationship that persists even after
+transformation. The presence of a few high-end outliers is still visible
+in the whiskers, but they are now less extreme due to the compression
+effect of the log scale. These points likely represent genuinely large
+luxury homes and are therefore kept for modeling, not removed.
+
+\subsection{sqft\_lot}\label{sqft_lot}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_lot)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_lot)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    520    5040    7619   15100   10686 1651359 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sqft\_lot)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of sqft\_lot"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Lot size (sqft)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-84-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }\AttributeTok{y =}\NormalTok{ sqft\_lot, }\AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"sqft\_lot by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Lot size (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-85-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{aggregate}\NormalTok{(sqft\_lot }\SpecialCharTok{\textasciitilde{}}\NormalTok{ over\_500k, }\AttributeTok{data =}\NormalTok{ kcnew, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  over_500k sqft_lot
+1         0 11987.54
+2         1 19414.39
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{log\_sqft\_lot =} \FunctionTok{log}\NormalTok{(sqft\_lot))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ log\_sqft\_lot, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"log(sqft\_lot) by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"log(sqft\_lot)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-87-1.pdf}
+
+The variable \texttt{sqft\_lot} is numeric and displays an extremely
+right-skewed distribution, with most lots clustered below 10,000 sqft
+but a small number extending into the hundreds of thousands. The median
+square footage of the lot is just 7619. This produces a long upper tail
+and a very compressed histogram near zero. The initial boxplots show
+almost no difference between homes priced above and below \$500 K except
+that the \texttt{over\_500k\ =\ 1} group has longer upper whiskers,
+indicating the presence of a few large properties with high land area
+among the expensive homes.
+
+After applying a log transformation, we see that the scale compresses
+and both classes become more comparable. The box for
+\texttt{over\_500k\ =\ 1} is now slightly wider but the medians remain
+very similar, suggesting that lot size alone has weak discriminating
+power for price category. Both transformed groups still exhibit long
+tails, meaning even the log transform cannot fully normalize the
+distribution. We will keep this variable in our initial modelling phase.
+
+\subsection{sqft\_living15}\label{sqft_living15}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_living15)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_living15)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    399    1490    1840    1987    2360    6210 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sqft\_living15)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of sqft\_living15"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Living area in 2015 (sqft)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-90-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ sqft\_living15, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"sqft\_living15 by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"Living area in 2015 (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-91-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{aggregate}\NormalTok{(sqft\_living15 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ over\_500k, }\AttributeTok{data =}\NormalTok{ kcnew, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  over_500k sqft_living15
+1         0      1698.346
+2         1      2386.327
+\end{verbatim}
+
+\begin{quote}
+The distribution of \texttt{sqft\_living15} shows moderate right skew
+but much less than \texttt{sqft\_living} or \texttt{sqft\_lot}. Both
+price groups differ in medians and variability, with the higher-priced
+homes having larger living areas and longer upper whiskers. Given the
+manageable skew and clear interpretability in square feet, no log
+transformation is applied at this stage; all values are retained as
+valid observation since the longer upper whiskers simply represent
+bigger homes that are more luxurious.
+\end{quote}
+
+\subsection{sqft\_lot15}\label{sqft_lot15}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_lot15)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_lot15)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    651    5100    7620   12759   10083  871200 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sqft\_lot15)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of sqft\_lot15"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Lot size in 2015 (sqft)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-94-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ sqft\_lot15, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"sqft\_lot15 by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"Lot size in 2015 (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-95-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{aggregate}\NormalTok{(sqft\_lot15 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ over\_500k, }\AttributeTok{data =}\NormalTok{ kcnew, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  over_500k sqft_lot15
+1         0   10862.77
+2         1   15386.92
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{log\_sqft\_lot15 =} \FunctionTok{log}\NormalTok{(sqft\_lot15))}
+
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ log\_sqft\_lot15, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"log(sqft\_lot15) by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"log(sqft\_lot15)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-96-1.pdf}
+
+The variable \texttt{sqft\_lot15} (lot size in 2015) is numeric and
+exhibits an extremely right-skewed distribution, nearly identical to
+that of \texttt{sqft\_lot}. Most homes occupy lots below 10,000 sqft,
+but a few extend well above 100,000 sqft with a maximum around 871,200
+sqft, indicating several very large lots that heavily stretch the tail.
+
+Boxplots show minimal difference between the two price categories,
+except for slightly longer upper whiskers among homes priced over
+\$500K, suggesting that some high-value properties sit on larger lots.
+Because the skewness remains high even after transformation,
+\texttt{sqft\_lot15} provides limited separation between price classes.
+Applying log\_transformation creates more variability among the two
+classes in terms of spread, but the medians appear to be the same. We
+will proceed with this log-transformed version of sqft\_lot15 with
+caution and will not remove outliers so as to preserve the full
+information provided my homes with larger lots within the data.
+
+\subsection{sqft\_above}\label{sqft_above}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_above)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_above)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    370    1190    1560    1789    2210    9410 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sqft\_above)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of sqft\_above"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Above{-}ground living area (sqft)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-99-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ sqft\_above, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"sqft\_above by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"Above{-}ground living area (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-100-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{aggregate}\NormalTok{(sqft\_above }\SpecialCharTok{\textasciitilde{}}\NormalTok{ over\_500k, }\AttributeTok{data =}\NormalTok{ kcnew, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  over_500k sqft_above
+1         0   1464.701
+2         1   2237.696
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{|\textgreater{}}
+  
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{log\_sqft\_above =} \FunctionTok{log}\NormalTok{(sqft\_above))}
+
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ log\_sqft\_above, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"log(sqft\_above) by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"log(sqft\_above)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-101-1.pdf}
+
+The variable \texttt{sqft\_above} is numeric and measures the
+above-ground living area of a home. Its distribution is heavily
+right-skewed, with most homes between roughly 1,000--2,000 sqft and a
+small number of very large houses extending beyond 9,000 sqft. The
+median square footage of floors above basement among houses sold in King
+County is 1560.
+
+Boxplots by the binary outcome \texttt{over\_500k} show a clear
+difference in both width and median between classes: higher-priced homes
+(\texttt{over\_500k\ =\ 1}) tend to have larger above-ground areas and
+greater variability. The long upper whiskers indicate a handful of large
+luxury properties that act as outliers but are valid observations.
+
+After applying a log transformation, the skewness decreases: the boxes
+remain distinct in width and median, while the whiskers shorten, showing
+that the transformation effectively compresses the extreme values
+without removing meaningful class separation.
+
+\subsection{sqft\_basement}\label{sqft_basement}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_basement)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "integer"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{sqft\_basement)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    0.0     0.0     0.0   291.7   560.0  4820.0 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sqft\_basement)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{40}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribution of sqft\_basement"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Basement area (sqft)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-104-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ sqft\_basement, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"sqft\_basement by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"Basement area (sqft)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-105-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{aggregate}\NormalTok{(sqft\_basement }\SpecialCharTok{\textasciitilde{}}\NormalTok{ over\_500k, }\AttributeTok{data =}\NormalTok{ kcnew, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  over_500k sqft_basement
+1         0      204.2468
+2         1      412.9641
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{log1p\_sqft\_basement =} \FunctionTok{log1p}\NormalTok{(sqft\_basement))}
+
+\FunctionTok{ggplot}\NormalTok{(kcnew, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(over\_500k), }
+                  \AttributeTok{y =}\NormalTok{ log1p\_sqft\_basement, }
+                  \AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(over\_500k))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\StringTok{"tomato"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"log(1 + sqft\_basement) by Over $500k"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Over $500k (0 = No, 1 = Yes)"}\NormalTok{, }
+       \AttributeTok{y =} \StringTok{"log(1 + sqft\_basement)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{DAP-EDA-and-Modelling_files/figure-pdf/unnamed-chunk-106-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kcnew }\OtherTok{\textless{}{-}}\NormalTok{ kcnew }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{has\_basement =} \FunctionTok{factor}\NormalTok{(}\FunctionTok{ifelse}\NormalTok{(sqft\_basement }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{),}
+                               \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+                               \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"}\NormalTok{, }\StringTok{"1"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(kcnew}\SpecialCharTok{$}\NormalTok{has\_basement)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "factor"
+\end{verbatim}
+
+The variable \texttt{sqft\_basement} is heavily zero-inflated, with over
+half of the homes lacking basements. Although a few large basements
+exist, the variable shows little difference in median between price
+classes, even after transformation. We therefore retain it only as a
+binary indicator (\texttt{has\_basement}) capturing the presence of a
+basement, which may better reflect its relationship with the desired
+outcome.
+
+
+
+\end{document}
